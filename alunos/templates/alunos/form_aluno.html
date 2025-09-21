@@ -1,0 +1,12 @@
+{% extends 'alunos/base.html' %}
+
+{% block content %}
+    <h1>Formulário de Aluno</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <hr>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a href="{% url 'listar_alunos' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+{% endblock %}

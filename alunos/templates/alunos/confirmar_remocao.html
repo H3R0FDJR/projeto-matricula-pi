@@ -1,0 +1,21 @@
+{% extends 'alunos/base.html' %}
+
+{% block content %}
+<div class="card border-light w-75 mx-auto">
+    <div class="card-header text-bg-light">
+        <h4 class="mb-0">Remover aluno</h4>
+    </div>
+    <div class="card-body">
+        <p>Confirma que deseja apagar a matrícula deste aluno ?</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <hr>
+            <div class="d-flex justify-content-end">
+                <a href="{% url 'listar_alunos' %}" class="btn btn-secondary me-2">Cancelar</a>
+                <button type="submit" class="btn btn-light">Confirmar</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

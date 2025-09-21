@@ -1,0 +1,40 @@
+{% extends 'alunos/base.html' %}
+
+{% block content %}
+    <h1>Lista de Alunos</h1>
+    <a href="{% url 'cadastrar_aluno' %}" class="btn btn-primary mb-3">Cadastrar Novo Aluno</a>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Matrícula</th>
+                    <th>Nome</th>
+                    <th>CPF</th>
+                    <th>Curso</th>
+                    <th>Série</th>
+                    <th>Turno</th>
+                    <th>Status</th>
+                    <th>Gerenciar</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for aluno in alunos %}
+                <tr>
+                    <td>{{ aluno.numero_matricula }}</td>
+                    <td>{{ aluno.nome_completo }}</td>
+                    <td>{{ aluno.cpf }}</td>
+                    <td>{{ aluno.get_curso_display }}</td>
+                    <td>{{ aluno.get_serie_ano_display }}</td>
+                    <td>{{ aluno.get_turno_display }}</td>
+                    <td>{{ aluno.status }}</td>
+                    <td>
+                        <a href="{% url 'editar_aluno' aluno.id %}" class="btn btn-warning btn-sm">Editar</a>
+                        <a href="{% url 'remover_aluno' aluno.id %}" class="btn btn-danger btn-sm">Remover</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}
